@@ -1,0 +1,50 @@
+# Environment & secrets
+.env
+.env.local
+.env.*
+!.env.example
+!.env.testing.example
+
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+.vercel/
+
+# Build & coverage
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# IDE & editor
+.idea/
+.vscode/
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+
+# Certificates & keys
+*.pem
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Local Docker data
+docker/data/
+
+# Uploaded files (local attachment storage)
+backend/storage/
+backend/storage-test/

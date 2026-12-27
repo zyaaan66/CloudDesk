@@ -1,0 +1,40 @@
+# CloudDesk local development services.
+#
+# Only PostgreSQL runs in Docker. The NestJS API and the Next.js frontend run
+# directly on the host (npm run start:dev / npm run dev).
+#
+# Usage:
+#   cp .env.example .env        # then adjust the values
+#   docker compose up -d
+#   docker compose ps           # STATUS should become "healthy"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: clouddesk-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-clouddesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+      POSTGRES_DB: ${POSTGRES_DB:-clouddesk}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      # Bound to localhost only, so the database is not reachable from the
+      # local network. Change POSTGRES_PORT (for example to 5433) when a
+      # PostgreSQL installed on Windows already uses 5432.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - clouddesk_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # $$ stops Compose from substituting the variables on the host; they are
+      # expanded inside the container instead.
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  clouddesk_pgdata:
+    name: clouddesk_pgdata
